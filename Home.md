@@ -1,0 +1,55 @@
+Welcome to the  wiki for the fork of the pico-6502!
+
+This is a fork of the project at [https://github.com/jfoucher/pico-6502](https://github.com/jfoucher/pico-6502)
+
+That project emulated the 65C02, and by default, ran a version of TaliForth, hard-coded into the firmware. You could run a different program, by encoding an array with the ROM image, and using that to execute the ROM. To me, it seemed very limiting.
+
+I had watched Ben Eater's videos on the his breadboard 6502 computer. I wanted to play around with the 6502, but I didn't want to use EEPROMs burn the images, every time I wanted to change something. I thought that I could use a micro-controller, to emulate the ROM. That way I could send the ROM to the micro-controller, and have the 6502 access the micro-controller like a ROM. I saw that there would be a challenge to get the timing right, and the micro-controller may not be able to react to the memory requests fast enough. I would have to make the processing run at a slower speed.
+
+I then found this project, to emulate a 65C02. I saw that I could add some hardware, to allow load a ROM, and executing it.
+
+# Serial Interface
+
+The original emulator used the Pico's USB port for communicating with emulator. At the Pico level you can use printf to output to the serial port, and getch to read from the keyboard. In the emulator you could send a character out to memory location $F001, and read a key from memory location $F004.
+
+I found that if I reset the Pico or power cycled it, I would lose my serial connection. I decided to use a serial interface, connected to UART0, of the Pico. I used a MAX2323 breakout to connect a USB serial adapter. This breakout had a 9 pin DB9 connector. I would disconnect the serial cable, when I was not using it. I also didn't lose the connection, unless I disconnected it from the USB port.
+
+I connected it to GPIO 0 and 1, and enabled UART0 in the CMakeList.txt file. The input and output would be mirrored in both UART0 and the Pico USB connector.
+
+# Selectable ROMs
+
+## SD Card Interface
+
+Before I would be able to select ROMs, I needed to a file system. I could add an SD card interface, that will allow me to read and write to an SD card. I had a good SD card breakout box, that I had used for projects on the Arduino. I found a wiring diagram and a library to communicate with the device. The no-OS-FatFS-SD-SPI-RPi-Pico library seemed to work for me. I would need to modify it later, to work with the Pico 2.
+
+## Selecting ROMs
+
+Once I got the file system working. I modified the code on the Pico, to read a list of ROMs from a file. In the file, I had a description of the ROM, and the start location for the ROMs. Later I would expand what was in the file.
+
+I then converted the TaliForth ROM image from an array, to a binary image, that I sorted on the SD card. I then added this to rom list.
+
+I added code to read from the ROM list, and display a menu of the ROMs. The user would select from the menu, and the ROM would be loaded from the SD card.
+
+I added code to store the ROM image into the memory of the emulator, and start. I commented out the code to that loaded the image from the header file.
+
+I was able to select and run TaliForth.
+
+Note: This Wiki is a work in progress. I will be filling out the information, as I have the time.
+
+# Microsoft BASIC
+
+# Loading And Saving Files On The SD Card
+
+# Cataloging Files On The SD Card
+
+# Deleting Files On the SD Card
+
+# Expanded I/O
+
+# LCD Display
+
+# Configuration
+
+## Mapping A Character To A Output Sequence
+
+## Mapping an Input Sequence To A Character

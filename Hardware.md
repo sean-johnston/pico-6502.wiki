@@ -48,6 +48,8 @@ The connections are as follows:
 
 #### I/O Expansion Module
 
+<img src="https://github.com/sean-johnston/pico-6502/raw/master/images/MCP23017.png" width = "400px" >
+
 The connections are as follows:
 
 * VCC to +3.3v

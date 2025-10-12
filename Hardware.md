@@ -1,0 +1,1 @@
+This page describes the hardware used for the Pico 6502 project.

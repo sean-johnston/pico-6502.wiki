@@ -35,7 +35,7 @@ The connections are as follows:
 
 #### SD Card Module
 
-This is the interface to the SD Card. You can use any module that allows you to connect SD card. The one that I use includes level converters and voltage regulators. If you use one that does not, do not connect a voltage greater than 3.3v. If you do, you will damage the SD card. Most adapters connect the pins pins directly to the SD code. For the interface I am using, you must connect 5v to VCC, or the SD card adapter will not work.
+This is the interface to the SD Card. You can use any module that allows you to connect SD card. The one that I use includes level converters and voltage regulators. If you use one that does not, do not connect a voltage greater than 3.3v. If you do, you will damage the SD card. Most adapters connect the pins pins directly to the SD code. For the interface I am using, you must connect 5v to VCC, or the SD card adapter will not work. The PI Pico talks to the SD Card using the no-OS-FatFS-SD-SPI-RPi-Pico library.
 
 The connections are as follows:
 
@@ -47,6 +47,8 @@ The connections are as follows:
 * GND to Ground
 
 #### I/O Expansion Module
+
+The MCP23017 module allow you to extend the GPIO pin, using I2C. This gives you 16 GPIO pins while taking up only 2 GPIO. This I/O is a bit slower than the direct GPIO, on the PI Pico, since it requires more cycles to set them. The module is manipulated by setting and reading registers in the module, via I2C. The I/O can be done with the PI Pico's GPIO pins as well. 
 
 <img src="https://github.com/sean-johnston/pico-6502/raw/master/images/MCP23017.png" width = "400px" >
 
@@ -61,12 +63,30 @@ The connections are as follows:
 
 #### 1602A LCD Module
 
-2 Pack HD44780 1602 LCD Display Module DC 5V 16x2 Character Blue Blacklight
-Visit the LGDehome Store
+The LCD module is connected up to the I/O emulation, either by connecting it to the MCP23017 module, or directly to the PI Pico's GPIO pins, depending on the way the emulator is configured. It is recommended, that if you connect to the Pico's GPIO pins, that you use level shifters or line buffers, to prevent damage to the GPIO pins.
 
-https://www.amazon.com/dp/B079M3GWFG
+The LCD seems to want +5 volts for the power. This is mostly for the contrast control. If I connect +3.3 volt for contrast, I do not get anything on the display. The display itself may be fine with +3.3 volts, but I have not tested it.
 
-<img src="https://github.com/sean-johnston/pico-6502/raw/master/images/LCD.jpg" width = "400px" >
+Looking down on the display, from the top, the pins are numbered 1 to 16, from left to right.
+
+The connections are as follows:
+
+* 1 - GND to Ground
+* 2 - VDD to +5v
+* 3 - VO to center of 10K pot (Contrast. Center with +5 and ground on the outer connectors)
+* 4 - RS to PB4
+* 5 - RW to PB5 (Read/Write)
+* 6 - E to PB6 (Enable)
+* 7 - D0 Not connected
+* 8 - D1 Not connected
+* 9 - D2 Not connected
+* 10 - D3 Not connected
+* 11 - D4 to PB0
+* 12 - D5 to PB1
+* 13 - D6 to PB2
+* 14 - D7 to PB3
+* 15 - A to +5 volts (Anode Back-light voltage)
+* 16 - K to Ground (Cathode Back-light ground)
 
 #### 10K Trimmer Pot
 
@@ -74,37 +94,24 @@ Any potentiometer will do, as long as it is 10K. This is for the contrast
 control on the LCD. If you are not using the LCD, you don't need to get
 the potentiometer.
 
-DGZZI 10k Trim Potentiometer 8PCS Breadboard Trim Potentiometer with Knob 
-for Arduino Raspberry Pi 3386MP-103 3Pins 0-10K Ohm
-
-https://www.amazon.com/dp/B07ZYVS2W6?ref=ppx_yo2ov_dt_b_fed_asin_title
-
-#### Jumper Wires
-
-Any kind of wires will do, depending on how you are hooking them up.
-
 #### Audio Amplifier and Speaker
 
-To do sound, we need an amplifier and speaker.
+If you want to do sound on the PI Pico, you need an amplifier and speaker.
 
-If you want to but one completely assembled, you can get this on Amazon:
+You can get the modules assemble or build the circuit yourself. I used the LM386 Mono Audio Amplifier
 
 <img src="https://github.com/sean-johnston/pico-6502/raw/master/images/amp.png" width = "400px" >
-
-WWZMDiB LM386 Mono Audio Amplifier 200 Times Circuit Design with 10K Adjustable Resistor 5~12V
-
-https://www.amazon.com/dp/B0CCJ5G8YR?ref=ppx_yo2ov_dt_b_fed_asin_title
 
 If you want to build the amp yourself, here is a schematic:
 
 <img src="https://github.com/sean-johnston/pico-6502/raw/master/images/amp-circuit.png" width = "400px" >
 
-<br>
-Speaker can bought on Amazon here:
+The connections are as follows:
 
-2 Pack 2" 8ohm 3w Full Range Speakers, DIY Speaker Kit for Replacement Speakers, Complicable with Arduino Speaker
-
-https://www.amazon.com/dp/B0DYDT1KTW?ref=ppx_yo2ov_dt_b_fed_asin_title&th=1
+* VCC to +3.3 volt or +5 volts
+* IN to GP28
+* GND to ground
+* OUT to speaker
 
 ## Wiring Diagram
 

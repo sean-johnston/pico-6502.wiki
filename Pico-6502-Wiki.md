@@ -46,7 +46,7 @@ One of the things that I wanted to do, is run Microsoft BASIC on the emulator. I
 
 # Loading And Saving Files On The SD Card
 
-Since I had the SD card, I wanted to have a way to load and save programs to SD card. I decided that they files could be saved in the **data** directory on the SD card.
+Since I had the SD card, I wanted to have a way to load and save programs to SD card. I decided that the files could be saved in the **data** directory on the SD card.
 
 ## Saving A File
 

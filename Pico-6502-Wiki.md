@@ -36,17 +36,33 @@ I was able to select and run TaliForth.
 
 Note: This Wiki is a work in progress. I will be filling out the information, as I have the time.
 
+# WOZMon
+
+One of the things that Ben Eater did, was to get WOZMon working on his 6502 breadboard computer. I wanted to get it working on the emulator. I downloaded the code from Ben Eater's GitHub page. I modified the input and output to work with the emulator ($F001 for output, and $F004 for input). This reduced the code size down a bit from the original. I compiled it, and included it on the ROMs list. I could now manipulate things in memory and run 6502 programs.
+
 # Microsoft BASIC
 
+One of the things that I wanted to do, is run Microsoft BASIC on the emulator. I had watched the Ben Eater videos of making it work on his 6502 breadboard computer. I cloned that code from Ben Eater's GitHub repo, and created a new version, from watching the videos. I needed to change the BIOS routines, so that they communicated with the I/O in the emulator. Ben Eater was using a 6551 chip to do the terminal I/O. I didn't need any of that code. I just needed the memory locations $F001 and $F004. I had the code similar, without the extra BASIC commands. The only difference was the terminal I/O. 
+
 # Loading And Saving Files On The SD Card
+
+Since I had the SD card, I wanted to have a way to load and save programs to SD card. I decided that they files could be saved in the **data** directory on the SD card.
+
+## Saving A File
+
+## Loading a file
 
 # Cataloging Files On The SD Card
 
 # Deleting Files On the SD Card
 
+# Edit Command
+
 # Expanded I/O
 
 # LCD Display
+
+## LCDCMD And LCDPRINT Commands
 
 # Configuration
 

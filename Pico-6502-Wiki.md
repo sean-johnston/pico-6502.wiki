@@ -16,6 +16,8 @@ I found that if I reset the Pico or power cycled it, I would lose my serial conn
 
 I connected it to GPIO 0 and 1, and enabled UART0 in the CMakeList.txt file. The input and output would be mirrored in both UART0 and the Pico USB connector.
 
+Refer to the [Hardware Page](Hardware) for more information able the hardware.
+
 # Selectable ROMs
 
 ## SD Card Interface

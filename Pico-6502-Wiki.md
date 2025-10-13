@@ -16,13 +16,15 @@ I found that if I reset the Pico or power cycled it, I would lose my serial conn
 
 I connected it to GPIO 0 and 1, and enabled UART0 in the CMakeList.txt file. The input and output would be mirrored in both UART0 and the Pico USB connector.
 
-Refer to the [Hardware Page](Hardware) for more information able the hardware.
+Refer to the [Hardware Page](Hardware#TTL_To_RS232_Interface) for more information about the hardware.
 
 # Selectable ROMs
 
 ## SD Card Interface
 
 Before I would be able to select ROMs, I needed to a file system. I could add an SD card interface, that will allow me to read and write to an SD card. I had a good SD card breakout box, that I had used for projects on the Arduino. I found a wiring diagram and a library to communicate with the device. The no-OS-FatFS-SD-SPI-RPi-Pico library seemed to work for me. I would need to modify it later, to work with the Pico 2.
+
+Refer to the [Hardware Page](Hardware#SD_Card_Module) for more information about the hardware.
 
 ## Selecting ROMs
 

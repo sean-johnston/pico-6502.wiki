@@ -1,5 +1,7 @@
 Welcome to the  wiki for the fork of the pico-6502!
 
+**Note:** This Wiki is a work in progress. I will be filling out the information, as I have the time.
+
 This is a fork of the project at [https://github.com/jfoucher/pico-6502](https://github.com/jfoucher/pico-6502)
 
 That project emulated the 65C02, and by default, ran a version of TaliForth, hard-coded into the firmware. You could run a different program, by encoding an array with the ROM image, and using that to execute the ROM. To me, it seemed very limiting.
@@ -37,8 +39,6 @@ I added code to read from the ROM list, and display a menu of the ROMs. The user
 I added code to store the ROM image into the memory of the emulator, and start. I commented out the code to that loaded the image from the header file.
 
 I was able to select and run TaliForth.
-
-Note: This Wiki is a work in progress. I will be filling out the information, as I have the time.
 
 # WOZMon
 
@@ -142,10 +142,38 @@ The same the program, do the following:
 
 # Expanded I/O
 
+The original emulator implemented a 6522 (VIA) emulation. I wanted to extend that to allow and expansion board, so that I could have more I/O. I added a few configuration, so that I could do this. The current implementation of the 6522 does not full work, I only include the first 4 registers for direction and I/O. I will be re-implementing the full 6522 in the future.
+
+The Pico can have I/O through GPIO pins on the Pico, or an extended I/O board using I2C. The Pico emulates a 6522 chip. It uses registers for the I/O and data direction. By default it the registers start at memory location $D000, but can be configured for other locations, in the configuration file. There are 6 modes that are supported:
+
+* Auto detected. Tries to initialize the I/O, by trying to initialize the board. If it fails it reverts to none.
+* None. Do not use the I/O emulation
+* Pico Full. Full VIA emulation with Pico pins (Future)
+* Pico Basic Basic. port emulation with Pico pins (Only I/O port pins)
+* I/O Board Full. Full VIA emulation with I/O board (Future)
+* I/O Board Basic. Basic port emulation with I/O board (Only I/O port pins)
+
+**Note:** Only basic is supported. Full VIA support will be re-implemented at a later time.
+
+The following location are used if the default location is used:
+
+* $D000 (53248) - Port B direction
+* $D001 (53249) - Port A direction
+* $D002 (53250) - Port B I/O
+* $D003 (53251) - Port A I/O
+
 # LCD Display
+
+An LCD display can be added to the I/O port. See the [Hardware](Hardware) section for more details for the wiring.
+
+There is a configuration option to tell if the LCD is installed. This can be read by a program, to determine if it is. If the I/O registers are at the default location the memory location to read is $F007. (It is register $07 from the offset, if the default has been changed.)
 
 # Configuration
 
 ## Mapping A Character To A Output Sequence
 
+I added configuration settings for mapping output characters to an output sequence. This allows to map a character to an ANSI sequence, Unicode character or some other sequence of character. For more detail on how to map the character, refer to the Mapping An Output Character page.
+
 ## Mapping an Input Sequence To A Character
+
+I added configuration setting for mapping an input sequence to a character. This allowed things like the cursor characters, function keys, and other keys that had sequences, with the key is pressed. For more detail on how to map input characters, refer to the Map An Input Character page.

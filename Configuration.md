@@ -219,12 +219,12 @@ Currently, you can not have alternates for input mappings.
 
 ## Mapping Input Characters
 
-# Configuration Directives
+## Configuration Directives
 
 You can have directives in you configuration file. These are parsed before the actual reading 
 of configuration file. This get the file ready to read.
 
-## Directives
+### Directives
 
 The directives are as follows:
 
@@ -240,7 +240,7 @@ a different value, the value will be replaced, with the new value.
 
 You can nest if conditions.
 
-## Substitution
+### Substitution
 
 You can substitute values in the define, into the text. You can do this by putting the following in the text:
 

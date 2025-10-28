@@ -190,7 +190,7 @@ The sequence will be sent out as:
 
     ^[10;20H
 
-## Alternate Output Mappings
+### Alternate Output Mappings
 
 You can specify an alternate maps by the following;
 

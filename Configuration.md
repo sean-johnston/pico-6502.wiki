@@ -217,6 +217,8 @@ You only need to map the characters that already exist in the main set. If you d
 
 Currently, you can not have alternates for input mappings.
 
+## Mapping Input Characters
+
 # Configuration Directives
 
 You can have directives in you configuration file. These are parsed before the actual reading 

@@ -88,13 +88,13 @@ By setting the File Mode, you have the PI Pico behave different way for differen
 * $FB (251) - Catalog - This returns the catalog of the data directory. If a filename is specified with $FF (255), a directory path is used. $XX05 will be setup to read data from the catalog. If the operation failed, a non-zero value will be in location $XX03. If the value is zero, there will be data available. The first byte is the high byte of the length of the data. The next byte is the low byte of the length of the data. The a number of bytes follow until you reach the end of the length. If data is read after the length, zero is returned, and an error code is stored in $XX03
 * $FA (250) - Delete A File - This deleted the file specified from the data directory, including a path, if specified.
 
+# Loading, Saving, Cataloging, and Deleting Files On The SD Card
+
+Since I had the SD card, I wanted to have a way to load and save programs to SD card. I decided that the files could be saved in the **data** directory on the SD card.
+
 ## Setting The Filename
 
 Before saving, loading, deleting, and optionally the cataloging, you need to set the filename
-
-# Loading And Saving Files On The SD Card
-
-Since I had the SD card, I wanted to have a way to load and save programs to SD card. I decided that the files could be saved in the **data** directory on the SD card.
 
 ## Saving A File
 

@@ -46,7 +46,7 @@ One of the things that Ben Eater did, was to get WOZMon working on his 6502 brea
 
 # Microsoft BASIC
 
-One of the things that I wanted to do, is run Microsoft BASIC on the emulator. I had watched the Ben Eater videos of making it work on his 6502 breadboard computer. I cloned that code from Ben Eater's GitHub repo, and created a new version, from watching the videos. I needed to change the BIOS routines, so that they communicated with the I/O in the emulator. Ben Eater was using a 6551 chip to do the terminal I/O. I didn't need any of that code. I just needed the memory locations $F001 and $F004. I had the code similar, without the extra BASIC commands. The only difference was the terminal I/O. 
+One of the things that I wanted to do, is run Microsoft BASIC on the emulator. I had watched the Ben Eater videos of making it work on his 6502 breadboard computer. I cloned that code from Ben Eater's GitHub repo, and created a new version, from watching the videos. I needed to change the BIOS routines, so that they communicated with the I/O in the emulator. Ben Eater was using a 6551 chip to do the terminal I/O. I didn't need any of that code. I just needed the memory locations $D101 and $D104. I had the code similar, without the extra BASIC commands. The only difference was the terminal I/O. 
 
 # Extended Basic I/O
 
@@ -54,28 +54,38 @@ Aside from the output and input of characters to and from the terminal, I added 
 
 ## Addition Basic I/O Memory Location
 
-Aside from the out character ($F001) and in character ($F004), there  are other memory locations for sending data to the PI Pico to be processed. The following list of memory location are used:
+Aside from the out character ($XX01) and in character ($XX04), there  are other memory locations for sending data to the PI Pico to be processed. This location can be configured in the ROMS.txt file, on the SD card. The default location is $F000 (61441). The following list of memory location are used:
 
-* $F001 (61441) - Output character\
-* $F002 (61442) - File Mode - This set the mode that the data that the PI Pico will be expecting to read or write.
-* $F003 (61443) - File Out Data - This is the location that the data will be sent, to the PI Pico, if the file mode is set expect it.
-* $F004 (61444) - Input character
-* $F005 (61445) - File In Data - This is the location that the data will be read, from the PI Pico, if the file mode is set to send data.
-* $F006 (61446) - Debug I/O Enable - If this location is set to 1, debug information is output for I/O operations. (I may extend this to have debug levels)
-* $F007 (61447) - LCD State - This location can be read, to determine if the LCD is installed. This is set from the configuration file. It is mostly used by Microsoft BASIC to determine whether to initialize the LCD. If the LCD is not install, BASIC will hang. (May need to have a different way to determine this)
-* $F008 (61448) - Low byte for sound (More about this later)
-* $F009 (61449) - High byte for sound (More about this later)
+* $XX01 - Output character\
+* $XX02 - File Mode - This set the mode that the data that the PI Pico will be expecting to read or write.
+* $XX03 - File Out Data - This is the location that the data will be sent, to the PI Pico, if the file mode is set expect it.
+* $XX04 - Input character
+* $XX05 - File In Data - This is the location that the data will be read, from the PI Pico, if the file mode is set to send data.
+* $XX06 - Debug I/O Enable - If this location is set to 1, debug information is output for I/O operations. (I may extend this to have debug levels)
+* $XX07 - LCD State - This location can be read, to determine if the LCD is installed. This is set from the configuration file. It is mostly used by Microsoft BASIC to determine whether to initialize the LCD. If the LCD is not install, BASIC will hang. (May need to have a different way to determine this)
+* $XX08 - Low byte for sound frequency voice 1 (More about this later)
+* $XX09 - High byte for sound frequency voice 1 (More about this later)
+* $XX08 - Low byte for sound frequency voice 2 (More about this later)
+* $XX09 - High byte for sound frequency voice 2 (More about this later)
+* $XX08 - Low byte for sound frequency voice 3 (More about this later)
+* $XX09 - High byte for sound frequency voice 3 (More about this later)
+* $XX0a - Low byte for sound duration voice 1 (More about this later)
+* $XX0b - High byte for sound duration voice 1 (More about this later)
+* $XX0c - Low byte for sound duration voice 2 (More about this later)
+* $XX0d - High byte for sound duration voice 2 (More about this later)
+* $XX0e - Low byte for sound duration voice 3 (More about this later)
+* $XX0f - High byte for sound duration voice 3 (More about this later)
 
 ## File Modes
 
 By setting the File Mode, you have the PI Pico behave different way for different data. The File Modes are as follows:
 
 * $00 (0) - File Mode Idle - Resets all buffers and go into an idle mode. This is useful to get the Basic I/O to a known state.
-* $FF (255) - Set the file name to use - The Pico is expecting at $F003 (61443), a byte with the length of the filename, and a number of bytes, of that length, for the filename. This can also include a directory path.
+* $FF (255) - Set the file name to use - The Pico is expecting at $XX03, a byte with the length of the filename, and a number of bytes, of that length, for the filename. This can also include a directory path.
 * $FE (254) - Send The Save Data - The  Pico is expecting a byte containing the high byte of the length of the data, a byte containing the low byte of the length of the data, and the number of bytes of data to follow.
-* $FD (253) - Save The Data - If there is a filename set, and data sent, the an attempt to save the file is made. A result code is set is location $F003 (61443). This can be read after the operation. If it is zero, it was successful. If it is not, there was an error.
-* $FC (252) - Read The Data - If there is a filename set, $F005 (61445) will be setup to read data from the file of the filename. If the operation failed, a non-zero value will be in location $F003 (61443). If the value is zero, there will be data available. The first byte is the high byte of the length of the data. The next byte is the low byte of the length of the data. The a number of bytes follow until you reach the end of the length. If data is read after the length, zero is returned, and an error code is stored in $F003 (61443).
-* $FB (251) - Catalog - This returns the catalog of the data directory. If a filename is specified with $FF (255), a directory path is used. $F005 (61445) will be setup to read data from the catalog. If the operation failed, a non-zero value will be in location $F003 (61443). If the value is zero, there will be data available. The first byte is the high byte of the length of the data. The next byte is the low byte of the length of the data. The a number of bytes follow until you reach the end of the length. If data is read after the length, zero is returned, and an error code is stored in $F003 (61443)
+* $FD (253) - Save The Data - If there is a filename set, and data sent, the an attempt to save the file is made. A result code is set is location $XX03. This can be read after the operation. If it is zero, it was successful. If it is not, there was an error.
+* $FC (252) - Read The Data - If there is a filename set, $XX05 will be setup to read data from the file of the filename. If the operation failed, a non-zero value will be in location $XX03. If the value is zero, there will be data available. The first byte is the high byte of the length of the data. The next byte is the low byte of the length of the data. The a number of bytes follow until you reach the end of the length. If data is read after the length, zero is returned, and an error code is stored in $XX03.
+* $FB (251) - Catalog - This returns the catalog of the data directory. If a filename is specified with $FF (255), a directory path is used. $XX05 will be setup to read data from the catalog. If the operation failed, a non-zero value will be in location $XX03. If the value is zero, there will be data available. The first byte is the high byte of the length of the data. The next byte is the low byte of the length of the data. The a number of bytes follow until you reach the end of the length. If data is read after the length, zero is returned, and an error code is stored in $XX03
 * $FA (250) - Delete A File - This deleted the file specified from the data directory, including a path, if specified.
 
 ## Setting The Filename
@@ -88,19 +98,51 @@ Since I had the SD card, I wanted to have a way to load and save programs to SD 
 
 ## Saving A File
 
+The same the program, do the following:
+
+* Set the mode to idle, to reset the state of the I/0, by storing $00 in location $XX02.
+* Set the mode to filename, to tell the system that we are sending the filename. We do this by storing $FF (255) in location $XX02. The system will be expecting a byte for the length, and the filename of the length specified.
+* Store the length of the file name in location $XX03
+* Store each character of the filename to location $XX03
+* Set the mode to send save data, to tell the system we will be sending the file data. We do this by storing $FE (254) in location $XX02. The system will be expecting a high byte of the length of the data, and low byte of the length of the data, followed by the the bytes in the data
+* Store the high byte of the length in memory location $XX03.
+* Store the low byte of the length in memory location $XX03.
+* Store the data bytes in memory location $XX03, until finished.
+* Set the mode to save, to tell the system that we are finished sending data. We do this by storing $FD (253) in location $XX02. The system will attempt to save the data. If an error occurs, an error code will be put in memory location $XX03. If the save is successful, the file will be written in the data directory of the SD card. If the file already exist, the save will fail. If you put the '@' character as the first character of the file, the file will be replaced.
+
 ## Loading a file
+
+* Set the mode to idle, to reset the state of the I/0, by storing $00 in location $XX02.
+* Set the mode to filename, to tell the system that we are sending the filename. We do this by storing $FF (255) in location $XX02. The system will be expecting a byte for the length, and the filename of the length specified.
+* Store the length of the file name in location $XX03
+* Store each character of the filename to location $XX03
+* Set the mode to send load data, to tell the system we want to read the contents of the file. We do this by storing $FC (252) in location $XX02. If an error occurs, such as a file not found, an error code will be in location $XX03. If no error, proceed to the next operation.
+* Read the first byte as the high byte of the length of the data, from memory location $XX05
+* Read the second byte as the low byte of the length of the data, from memory location $XX05
+* Read the rest of the bytes, from memory location $XX05.
 
 # Cataloging Files On The SD Card
 
+* Set the mode to idle, to reset the state of the I/0, by storing $00 in location $XX02.
+* If we want to catalog a sub-directory, set the mode to filename, to tell the system that we are sending the filename. We do this by storing $FF (255) in location $XX02. The system will be expecting a byte for the length, and the filename of the length specified.
+* If we specified the filename (directory), store the length of the file name in location $XX03
+* If we specified the filename (directory), Store each character of the filename to location $XX03
+* Set the mode to send load data, to tell the system we want to read the contents of the catalog. We do this by storing $FB (251) in location $XX02. If an error occurs, such as a file not found, an error code will be in location $XX03. If no error, proceed to the next operation.
+* Read the first byte as the high byte of the length of the data, from memory location $XX05
+* Read the second byte as the low byte of the length of the data, from memory location $XX05
+* Read the rest of the bytes, from memory location $XX05.
+
 # Deleting Files On the SD Card
 
-# Edit Command
+* Set the mode to idle, to reset the state of the I/0, by storing $00 in location $XX02.
+* Set the mode to filename, to tell the system that we are sending the filename. We do this by storing $FF (255) in location $XX02. The system will be expecting a byte for the length, and the filename of the length specified.
+* Store the length of the file name in location $XX03
+* Store each character of the filename to location $XX03
+* Set the mode to delete, to tell the system we want to delete the file. We do this by storing $FA (250) in location $XX02. If an error occurs, such as a file not found, an error code will be in location $XX03. If no error, the file will be deleted.
 
 # Expanded I/O
 
 # LCD Display
-
-## LCDCMD And LCDPRINT Commands
 
 # Configuration
 

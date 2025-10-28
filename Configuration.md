@@ -66,7 +66,7 @@ The device has the ability to play three tones, with the proper hardware attache
 * SOUND2-PIN is Pin to use for sound 2. Default 26. Set to 0 to disable.
 * SOUND3-PIN is Pin to use for sound 3. Default 25. Set to 0 to disable.
 
-##I/O Emulation
+## I/O Emulation
 
 This is the mode that will be used for I/O emulation. The default is 0 (automatic). If the default is used, the device attempts to initialize the external I/O board. If it fails, it reverts to 1 (None).
 
@@ -134,7 +134,7 @@ you don't have 16 VIA pins, the rest are not assigned to a pin on the Pi Pico.
     * --             * VSYS
     * --             * VBUS
 
-## Mapping characters
+## Mapping Output Characters
 
 You can map characters between 1 and 255 to characters sequences, such as Unicode characters or ANSI character sequences.
 
@@ -145,12 +145,12 @@ Example: Mapping the 160 in hex would be OUT_MAP_$A0=, or in decimal OUT_MAP_160
 
 You can specify 3 different sequences:
 
-##### Comma delimited sequences
+### Comma delimited sequences
 
 This is a sequence of decimal or hex values for the sequence. If you put a '$' in front of
 the number, it will be treated as a hex number. An example is above.
 
-## Unicode character
+### Unicode character
 
 This is the unicode value which will be translated to a UTF-8 sequences. To specify it, put a U as
 the first character.
@@ -162,7 +162,7 @@ Examples:
 An example of mapping the characters to Unicode for the Commodore characters set is in the config.txt in the SD card image. 
 You need to use the C64 Pro Mono font, in your terminal, to see the font.
 
-## ANSI escape sequence
+### ANSI escape sequence
 
 If you put '^' as the first character it will translate it as an ANSI escape sequence. The '^'
 is translated as the escape character.
@@ -190,7 +190,7 @@ The sequence will be sent out as:
 
     ^[10;20H
 
-#### Alternate Output Mappings
+## Alternate Output Mappings
 
 You can specify an alternate maps by the following;
 

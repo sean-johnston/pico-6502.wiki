@@ -121,7 +121,7 @@ The same the program, do the following:
 * Read the second byte as the low byte of the length of the data, from memory location $XX05
 * Read the rest of the bytes, from memory location $XX05.
 
-# Cataloging Files On The SD Card
+## Cataloging Files On The SD Card
 
 * Set the mode to idle, to reset the state of the I/0, by storing $00 in location $XX02.
 * If we want to catalog a sub-directory, set the mode to filename, to tell the system that we are sending the filename. We do this by storing $FF (255) in location $XX02. The system will be expecting a byte for the length, and the filename of the length specified.
@@ -132,7 +132,7 @@ The same the program, do the following:
 * Read the second byte as the low byte of the length of the data, from memory location $XX05
 * Read the rest of the bytes, from memory location $XX05.
 
-# Deleting Files On the SD Card
+## Deleting Files On the SD Card
 
 * Set the mode to idle, to reset the state of the I/0, by storing $00 in location $XX02.
 * Set the mode to filename, to tell the system that we are sending the filename. We do this by storing $FF (255) in location $XX02. The system will be expecting a byte for the length, and the filename of the length specified.

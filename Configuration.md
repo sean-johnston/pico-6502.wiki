@@ -134,7 +134,7 @@ you don't have 16 VIA pins, the rest are not assigned to a pin on the Pi Pico.
     * --             * VSYS
     * --             * VBUS
 
-#### Mapping characters
+## Mapping characters
 
 You can map characters between 1 and 255 to characters sequences, such as Unicode characters or ANSI character sequences.
 
@@ -150,7 +150,7 @@ You can specify 3 different sequences:
 This is a sequence of decimal or hex values for the sequence. If you put a '$' in front of
 the number, it will be treated as a hex number. An example is above.
 
-##### Unicode character
+## Unicode character
 
 This is the unicode value which will be translated to a UTF-8 sequences. To specify it, put a U as
 the first character.
@@ -162,7 +162,7 @@ Examples:
 An example of mapping the characters to Unicode for the Commodore characters set is in the config.txt in the SD card image. 
 You need to use the C64 Pro Mono font, in your terminal, to see the font.
 
-##### ANSI escape sequence
+## ANSI escape sequence
 
 If you put '^' as the first character it will translate it as an ANSI escape sequence. The '^'
 is translated as the escape character.
@@ -217,10 +217,12 @@ You only need to map the characters that already exist in the main set. If you d
 
 Currently, you can not have alternates for input mappings.
 
-#### Configuration Directives
+# Configuration Directives
 
 You can have directives in you configuration file. These are parsed before the actual reading 
 of configuration file. This get the file ready to read.
+
+## Directives
 
 The directives are as follows:
 
@@ -235,6 +237,8 @@ a different value, the value will be replaced, with the new value.
 * !ENDIF - Terminates the if condition. Must have an equal number of if condition, to match the endif.
 
 You can nest if conditions.
+
+## Substitution
 
 You can substitute values in the define, into the text. You can do this by putting the following in the text:
 

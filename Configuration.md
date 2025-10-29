@@ -134,7 +134,7 @@ you don't have 16 VIA pins, the rest are not assigned to a pin on the Pi Pico.
     * --             * VSYS
     * --             * VBUS
 
-## Mapping Output Characters
+## <a name="mapping-output-chars"></a>Mapping Output Characters
 
 You can map characters between 1 and 255 to characters sequences, such as Unicode characters or ANSI character sequences.
 

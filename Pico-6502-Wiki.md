@@ -172,7 +172,7 @@ There is a configuration option to tell if the LCD is installed. This can be rea
 
 ## Mapping A Character To A Output Sequence
 
-I added configuration settings for mapping output characters to an output sequence. This allows to map a character to an ANSI sequence, Unicode character or some other sequence of character. For more detail on how to map the character, refer to the [Mapping An Output Character](Configuration#Mapping Output Characters) page.
+I added configuration settings for mapping output characters to an output sequence. This allows to map a character to an ANSI sequence, Unicode character or some other sequence of character. For more detail on how to map the character, refer to the [Mapping An Output Character](Configuration#mapping-output-chars) page.
 
 ## Mapping an Input Sequence To A Character
 

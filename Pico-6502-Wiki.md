@@ -172,8 +172,8 @@ There is a configuration option to tell if the LCD is installed. This can be rea
 
 ## Mapping A Character To A Output Sequence
 
-I added configuration settings for mapping output characters to an output sequence. This allows to map a character to an ANSI sequence, Unicode character or some other sequence of character. For more detail on how to map the character, refer to the [Mapping An Output Character](Configuration#mapping-output-chars) page.
+I added configuration settings for mapping output characters to an output sequence. This allows to map a character to an ANSI sequence, Unicode character or some other sequence of character. For more detail on how to map the character, refer to the [Mapping Output Characters](Configuration#mapping-output-chars) page.
 
 ## Mapping an Input Sequence To A Character
 
-I added configuration setting for mapping an input sequence to a character. This allowed things like the cursor characters, function keys, and other keys that had sequences, with the key is pressed. For more detail on how to map input characters, refer to the [Map An Input Character](Mapping-An-Input-Character) page.
+I added configuration setting for mapping an input sequence to a character. This allowed things like the cursor characters, function keys, and other keys that had sequences, with the key is pressed. For more detail on how to map input characters, refer to the [Map An Input Character](Configuration#mapping-input-chars) page.

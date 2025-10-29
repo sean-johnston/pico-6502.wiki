@@ -40,6 +40,8 @@ I added code to store the ROM image into the memory of the emulator, and start. 
 
 I was able to select and run TaliForth.
 
+For more information about ROMs go to the [ROMs](roms) page.
+
 # WOZMon
 
 One of the things that Ben Eater did, was to get WOZMon working on his 6502 breadboard computer. I wanted to get it working on the emulator. I downloaded the code from Ben Eater's GitHub page. I modified the input and output to work with the emulator ($F001 for output, and $F004 for input). This reduced the code size down a bit from the original. I compiled it, and included it on the ROMs list. I could now manipulate things in memory and run 6502 programs.

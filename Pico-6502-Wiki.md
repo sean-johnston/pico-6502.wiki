@@ -170,6 +170,16 @@ There is a configuration option to tell if the LCD is installed. This can be rea
 
 # Configuration
 
+I added configuration files to allow the user to configure the system. These are in the root of the SD catd.
+
+## General Configuration
+
+There are some general configuration option in the configuration file. For more information got to the [Configuration](Configuration) page.
+
+## Configuration Directives
+
+I added directives to the configuration file, so that we can have conditionals, defines, includes, and substitutions. For more about that, go to the [Configuration Directives](Configuration#config-directives) section of Configuration.
+
 ## Mapping A Character To A Output Sequence
 
 I added configuration settings for mapping output characters to an output sequence. This allows to map a character to an ANSI sequence, Unicode character or some other sequence of character. For more detail on how to map the character, refer to the [Mapping Output Characters](Configuration#mapping-output-chars) page.

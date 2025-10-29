@@ -6,6 +6,13 @@ The Pico-6502 allows configuration of the aspects of the system. This is done wi
 * You can have conditionals blocks, depending on values that are set.
 * You can substitute values into the configuration, depending on values that are defined.
 
+# Special Characters Used In Configuration
+
+The following are special characters configuration file:
+
+* Asterisk '*' - This is used for comments. When the configuration parser see an an asterisk, everything after it is ignored.
+* Carat '^' - This is used in the character sequences to indicate an escape character.
+
 # Configuration List File
 
 If the file *config-list.txt* exists, it will be loaded, and a menu is display to select the configuration file that you want. If this file does not exist, the *config.txt* file will be used.
@@ -217,7 +224,15 @@ You only need to map the characters that already exist in the main set. If you d
 
 Currently, you can not have alternates for input mappings.
 
-## Mapping Input Characters
+## <a name="mapping-input-chars"></a>Mapping Input Characters
+
+You can map a input sequence to a character. This is useful when you want to map a key that outputs a sequence of character, such as cursor keys or other keys that output and ANSI escape sequence. An ANSI sequence starts with an '^', which indicates an escape. To map in input character, do the following:
+
+IN_MAP_<ascii>=<ansi-sequence>
+
+An example is to map the HOME key is as follows:
+
+    IN_MAP_$13=^[1~   * HOME
 
 ## Configuration Directives
 

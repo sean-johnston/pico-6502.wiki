@@ -234,7 +234,7 @@ An example is to map the HOME key is as follows:
 
     IN_MAP_$13=^[1~   * HOME
 
-## Configuration Directives
+## <a name="config-directives"></a>Configuration Directives
 
 You can have directives in you configuration file. These are parsed before the actual reading 
 of configuration file. This get the file ready to read.
